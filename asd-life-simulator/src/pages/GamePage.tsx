@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import { useGameState } from '../hooks/useGameState';
@@ -6,7 +6,7 @@ import StatsBar from '../components/StatsBar';
 import ASDTraitsPanel from '../components/ASDTraitsPanel';
 import EventCard from '../components/EventCard';
 import LifeStageIndicator from '../components/LifeStageIndicator';
-import { getLifeStage } from '../types/game';
+import { getLifeStage, Achievement } from '../types/game';
 
 const Container = styled.div`
   min-height: 100vh;
@@ -72,6 +72,27 @@ const AgeLabel = styled.div`
   color: #a0a0a0;
 `;
 
+const TopActions = styled.div`
+  display: flex;
+  gap: 0.5rem;
+`;
+
+const IconButton = styled.button`
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: transparent;
+  color: #d0d0d0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: #e94560;
+    color: #e94560;
+  }
+`;
+
 const MainContent = styled.div`
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -111,6 +132,47 @@ const StageName = styled.h3`
 const StageDescription = styled.p`
   font-size: 0.9rem;
   color: #a0a0a0;
+`;
+
+const InfoPanel = styled.div`
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+`;
+
+const InfoPanelTitle = styled.h4`
+  font-size: 1rem;
+  color: #feca57;
+  margin-bottom: 0.8rem;
+`;
+
+const TagList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+`;
+
+const Tag = styled.span<{ type?: 'interest' | 'strength' | 'challenge' }>`
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  background: ${props => {
+    switch (props.type) {
+      case 'interest': return 'rgba(96, 165, 250, 0.2)';
+      case 'strength': return 'rgba(74, 222, 128, 0.2)';
+      case 'challenge': return 'rgba(239, 68, 68, 0.2)';
+      default: return 'rgba(255, 255, 255, 0.1)';
+    }
+  }};
+  color: ${props => {
+    switch (props.type) {
+      case 'interest': return '#60a5fa';
+      case 'strength': return '#4ade80';
+      case 'challenge': return '#ef4444';
+      default: return '#d0d0d0';
+    }
+  }};
 `;
 
 const GameOverOverlay = styled.div`
@@ -220,20 +282,111 @@ const NoEventMessage = styled.div`
   color: #a0a0a0;
 `;
 
+const AchievementPopup = styled.div`
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 1px solid rgba(254, 202, 87, 0.5);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  z-index: 2000;
+  max-width: 300px;
+  animation: slideIn 0.5s ease;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(120%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+`;
+
+const AchievementPopupTitle = styled.div`
+  font-size: 0.8rem;
+  color: #feca57;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+`;
+
+const AchievementPopupName = styled.div`
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 0.3rem;
+`;
+
+const AchievementPopupDesc = styled.div`
+  font-size: 0.85rem;
+  color: #a0a0a0;
+`;
+
+const AchievementsSection = styled.div`
+  margin-top: 1.5rem;
+  text-align: left;
+`;
+
+const AchievementsTitle = styled.h4`
+  font-size: 1rem;
+  color: #feca57;
+  margin-bottom: 0.8rem;
+`;
+
+const AchievementList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`;
+
+const AchievementItem = styled.div`
+  background: rgba(254, 202, 87, 0.1);
+  border: 1px solid rgba(254, 202, 87, 0.2);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+`;
+
+const AchievementName = styled.div`
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #feca57;
+`;
+
+const AchievementDesc = styled.div`
+  font-size: 0.8rem;
+  color: #a0a0a0;
+`;
+
 const GamePage: React.FC = () => {
   const navigate = useNavigate();
-  const { gameState, currentEvent, startGame, makeChoice, restartGame } = useGameState();
+  const { gameState, currentEvent, unlockedAchievements, startGame, makeChoice, restartGame } = useGameState();
+  const [showAchievement, setShowAchievement] = useState<Achievement | null>(null);
+
+  // 显示成就弹窗
+  useEffect(() => {
+    if (unlockedAchievements.length > 0) {
+      const latest = unlockedAchievements[unlockedAchievements.length - 1];
+      setShowAchievement(latest);
+      const timer = setTimeout(() => setShowAchievement(null), 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [unlockedAchievements]);
 
   useEffect(() => {
     // 检查是否有角色信息
     const characterData = localStorage.getItem('asdGameCharacter');
-    if (!characterData) {
+    if (!characterData && !gameState) {
       navigate('/create-character');
       return;
     }
 
     // 如果游戏状态为空，开始新游戏
-    if (!gameState) {
+    if (!gameState && characterData) {
       const { name, gender } = JSON.parse(characterData);
       startGame(name, gender);
     }
@@ -271,6 +424,15 @@ const GamePage: React.FC = () => {
           </div>
         </CharacterInfo>
 
+        <TopActions>
+          <IconButton onClick={() => navigate('/history')} title="查看人生回顾">
+            📖 回顾
+          </IconButton>
+          <IconButton onClick={handleRestart} title="重新开始">
+            🔄 重开
+          </IconButton>
+        </TopActions>
+
         <AgeDisplay>
           <AgeNumber>{gameState.currentAge}</AgeNumber>
           <AgeLabel>岁</AgeLabel>
@@ -288,6 +450,33 @@ const GamePage: React.FC = () => {
         <Sidebar>
           <StatsBar stats={gameState.stats} />
           <ASDTraitsPanel traits={gameState.character.asdTraits} />
+          
+          <InfoPanel>
+            <InfoPanelTitle>🌟 特殊兴趣</InfoPanelTitle>
+            <TagList>
+              {gameState.character.specialInterests.map((interest, i) => (
+                <Tag key={i} type="interest">{interest}</Tag>
+              ))}
+            </TagList>
+          </InfoPanel>
+
+          <InfoPanel>
+            <InfoPanelTitle>💪 优势</InfoPanelTitle>
+            <TagList>
+              {gameState.character.strengths.map((strength, i) => (
+                <Tag key={i} type="strength">{strength}</Tag>
+              ))}
+            </TagList>
+          </InfoPanel>
+
+          <InfoPanel>
+            <InfoPanelTitle>⚠️ 挑战</InfoPanelTitle>
+            <TagList>
+              {gameState.character.challenges.map((challenge, i) => (
+                <Tag key={i} type="challenge">{challenge}</Tag>
+              ))}
+            </TagList>
+          </InfoPanel>
         </Sidebar>
 
         <EventArea>
@@ -353,7 +542,21 @@ const GamePage: React.FC = () => {
               </FinalStatRow>
             </FinalStats>
 
-            <div>
+            {unlockedAchievements.length > 0 && (
+              <AchievementsSection>
+                <AchievementsTitle>🏆 获得成就</AchievementsTitle>
+                <AchievementList>
+                  {unlockedAchievements.map(a => (
+                    <AchievementItem key={a.id}>
+                      <AchievementName>{a.title}</AchievementName>
+                      <AchievementDesc>{a.description}</AchievementDesc>
+                    </AchievementItem>
+                  ))}
+                </AchievementList>
+              </AchievementsSection>
+            )}
+
+            <div style={{ marginTop: '2rem' }}>
               <HistoryButton onClick={() => navigate('/history')}>
                 查看人生回顾
               </HistoryButton>
@@ -363,6 +566,14 @@ const GamePage: React.FC = () => {
             </div>
           </GameOverCard>
         </GameOverOverlay>
+      )}
+
+      {showAchievement && (
+        <AchievementPopup>
+          <AchievementPopupTitle>🏆 解锁成就</AchievementPopupTitle>
+          <AchievementPopupName>{showAchievement.title}</AchievementPopupName>
+          <AchievementPopupDesc>{showAchievement.description}</AchievementPopupDesc>
+        </AchievementPopup>
       )}
     </Container>
   );

@@ -50,7 +50,7 @@ function App() {
   return (
     <>
       <GlobalStyle />
-      <Router>
+      <Router basename="/asd-life-simulator">
         <AppContainer>
           <Routes>
             <Route path="/" element={<HomePage />} />

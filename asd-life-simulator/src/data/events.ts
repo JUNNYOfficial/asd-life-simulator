@@ -601,6 +601,446 @@ export const gameEvents: GameEvent[] = [
       },
     ],
   },
+
+  // ========== 婴儿期 补充事件 ==========
+  {
+    id: 'infancy_3',
+    title: '辅食体验',
+    description: '父母开始给你尝试新的辅食。某些质地和味道让你感到极度不适。',
+    stage: 'infancy',
+    minAge: 0,
+    maxAge: 2,
+    category: 'daily',
+    asdContext: 'ASD婴儿常常对食物的质地、味道、温度异常敏感，可能只接受非常有限的食物种类。',
+    sensoryInfo: '味觉：强烈 | 触觉：黏腻/颗粒感 | 视觉：颜色混合',
+    choices: [
+      {
+        id: 'infancy_3_a',
+        text: '父母尊重你的食物偏好',
+        description: '父母注意到你的不适，没有强迫你，而是慢慢引入新食物。',
+        effects: { happiness: 10, stress: -10, health: 5 },
+        asdConsiderations: '尊重ASD个体的感官边界可以建立信任，减少进食焦虑。',
+      },
+      {
+        id: 'infancy_3_b',
+        text: '被迫吃完所有食物',
+        description: '大人认为你不能挑食，坚持要你吃完。',
+        effects: { happiness: -15, stress: 20, health: -5 },
+        asdConsiderations: '强迫进食可能导致长期的饮食障碍和食物焦虑。',
+      },
+    ],
+  },
+
+  // ========== 童年期 补充事件 ==========
+  {
+    id: 'childhood_5',
+    title: '生日派对',
+    description: '你被邀请参加同学的生日派对。气球爆裂的声音、太多的人、不确定的活动流程让你紧张。',
+    stage: 'childhood',
+    minAge: 4,
+    maxAge: 10,
+    category: 'social',
+    asdContext: '生日派对对ASD儿童来说可能是感官和社交的双重挑战：噪音、混乱、不可预测性。',
+    sensoryInfo: '声音：气球、尖叫、音乐 | 视觉：闪光灯、人群 | 触觉：可能被拥抱',
+    choices: [
+      {
+        id: 'childhood_5_a',
+        text: '提前离开，在安静处恢复',
+        description: '你在感到过载前离开，找到了一个安静的地方让自己平静下来。',
+        effects: { happiness: 5, stress: -15, socialConnection: 2 },
+        asdConsiderations: '学会在崩溃前离开是ASD个体重要的自我保护技能。',
+      },
+      {
+        id: 'childhood_5_b',
+        text: '坚持待到结束',
+        description: '你强迫自己参加所有活动，最后崩溃大哭。',
+        effects: { happiness: -20, stress: 30, socialConnection: -5 },
+        asdConsiderations: '超出承受能力的社交活动可能导致崩溃（meltdown）。',
+      },
+      {
+        id: 'childhood_5_c',
+        text: '带一个熟悉的安抚物品',
+        description: '你带了自己最喜欢的毛绒玩具，它在陌生环境中给了你安全感。',
+        effects: { happiness: 10, stress: -10, socialConnection: 5 },
+        asdConsiderations: '过渡物品（transitional object）可以帮助ASD儿童应对新环境。',
+      },
+    ],
+  },
+  {
+    id: 'childhood_6',
+    title: '课堂发言',
+    description: '老师点名让你回答一个问题。所有人的目光都集中在你身上，你的大脑突然一片空白。',
+    stage: 'childhood',
+    minAge: 6,
+    maxAge: 11,
+    category: 'education',
+    asdContext: '被突然关注可能导致ASD儿童"冻结"，尤其是当需要快速组织语言时。',
+    choices: [
+      {
+        id: 'childhood_6_a',
+        text: '课后向老师解释',
+        description: '你课后告诉老师，需要思考时间才能回答问题。',
+        effects: { happiness: 5, stress: -10, selfAwareness: 10 },
+        asdConsiderations: '自我倡导从小学起就可以培养，帮助ASD个体获得必要的支持。',
+      },
+      {
+        id: 'childhood_6_b',
+        text: '努力回答但说错话',
+        description: '你紧张地回答，但词不达意，同学们笑了起来。',
+        effects: { happiness: -15, stress: 20, socialConnection: -10 },
+        asdConsiderations: '负面的社交经历可能导致ASD儿童更加回避课堂参与。',
+      },
+      {
+        id: 'childhood_6_c',
+        text: '书面回答代替口头',
+        description: '老师允许你把答案写在纸上，你展示了出色的理解。',
+        effects: { happiness: 10, stress: -5, selfAwareness: 5, career: 5 },
+        asdConsiderations: '替代沟通方式是合理的便利措施，不是"走捷径"。',
+      },
+    ],
+  },
+
+  // ========== 青春期 补充事件 ==========
+  {
+    id: 'adolescence_4',
+    title: '感官崩溃',
+    description: '在学校经历了漫长的一天后，你在回家的公交车上突然崩溃了。无法控制地哭喊、发抖。',
+    stage: 'adolescence',
+    minAge: 12,
+    maxAge: 17,
+    category: 'health',
+    asdContext: 'ASD崩溃（meltdown）与普通的情绪失控不同，它是神经系统对过载的应激反应，不是"任性"。',
+    choices: [
+      {
+        id: 'adolescence_4_a',
+        text: '事后分析触发因素',
+        description: '平静后，你回顾了今天发生了什么，列出了导致崩溃的因素。',
+        effects: { happiness: 5, stress: -15, selfAwareness: 20, health: 5 },
+        asdConsiderations: '了解崩溃的触发因素可以帮助ASD个体预防未来的崩溃。',
+      },
+      {
+        id: 'adolescence_4_b',
+        text: '责怪自己',
+        description: '你觉得自己"太敏感"、"不成熟"，陷入了自责。',
+        effects: { happiness: -20, stress: 15, selfAwareness: -10, health: -10 },
+        asdConsiderations: '内化污名是ASD个体心理健康的主要威胁之一。',
+      },
+      {
+        id: 'adolescence_4_c',
+        text: '创建预防策略',
+        description: '你和父母/治疗师一起制定了感官休息计划和应对工具包。',
+        effects: { happiness: 10, stress: -20, selfAwareness: 15, independence: 10 },
+        asdConsiderations: '积极的应对策略可以显著减少崩溃的频率和强度。',
+      },
+    ],
+  },
+  {
+    id: 'adolescence_5',
+    title: '特殊兴趣的深入',
+    description: '你的特殊兴趣变得越来越深入，你花大量时间研究和收集相关信息。',
+    stage: 'adolescence',
+    minAge: 13,
+    maxAge: 17,
+    category: 'daily',
+    asdContext: '青春期是特殊兴趣深度发展的时期。这些兴趣可能成为未来职业方向，也可能被视为"幼稚"而受到压力。',
+    choices: [
+      {
+        id: 'adolescence_5_a',
+        text: '将兴趣与学业结合',
+        description: '你找到了把特殊兴趣融入学校作业的方法，比如用历史课项目研究你喜欢的时代。',
+        effects: { happiness: 15, stress: -10, career: 15, selfAwareness: 10 },
+        asdConsiderations: '将特殊兴趣与学习目标结合是提高ASD学生参与度的有效策略。',
+      },
+      {
+        id: 'adolescence_5_b',
+        text: '因为兴趣被嘲笑',
+        description: '同学认为你的兴趣"奇怪"或"幼稚"，你开始隐藏自己的热情。',
+        effects: { happiness: -15, stress: 15, selfAwareness: -5 },
+        asdConsiderations: '压抑特殊兴趣会导致失去重要的快乐来源和自我认同。',
+      },
+      {
+        id: 'adolescence_5_c',
+        text: '在网上建立社群',
+        description: '你在网络上找到了同样热衷这个主题的人群，建立了深厚的联系。',
+        effects: { happiness: 20, stress: -10, socialConnection: 15 },
+        asdConsiderations: '在线社群为ASD青少年提供了低压力的社交环境，基于共同兴趣建立连接。',
+      },
+    ],
+  },
+
+  // ========== 青年期 补充事件 ==========
+  {
+    id: 'youngAdult_4',
+    title: '驾照考试',
+    description: '你正在学习开车。同时处理视觉、听觉、空间信息让你感到不堪重负。',
+    stage: 'youngAdult',
+    minAge: 18,
+    maxAge: 29,
+    category: 'daily',
+    asdContext: '驾驶对ASD个体来说可能是挑战也可能是优势。多感官处理困难 vs 严格遵守规则的优势。',
+    sensoryInfo: '视觉：大量移动信息 | 听觉：喇叭、引擎、乘客 | 触觉：震动、座椅 | 空间：距离判断',
+    choices: [
+      {
+        id: 'youngAdult_4_a',
+        text: '选择自动驾驶辅助',
+        description: '你选择了配备高级辅助驾驶功能的车辆，减少了认知负荷。',
+        effects: { happiness: 10, stress: -15, independence: 15, finance: -10 },
+        asdConsiderations: '技术辅助可以帮助ASD个体克服多任务处理的困难。',
+      },
+      {
+        id: 'youngAdult_4_b',
+        text: '专注练习，一次只练一项',
+        description: '你把驾驶技能分解成小部分，逐一精通，最终顺利通过考试。',
+        effects: { happiness: 15, stress: -5, independence: 20, selfAwareness: 10 },
+        asdConsiderations: 'ASD个体的系统化学习方式非常适合掌握驾驶这类复杂技能。',
+      },
+      {
+        id: 'youngAdult_4_c',
+        text: '决定不考驾照',
+        description: '你评估后认为公共交通更适合你，把精力花在其他方面。',
+        effects: { happiness: 5, stress: -10, independence: 5, finance: 10 },
+        asdConsiderations: '不驾驶是完全合理的生活选择，不应被视为"失败"。',
+      },
+    ],
+  },
+  {
+    id: 'youngAdult_5',
+    title: '独立生活',
+    description: '你搬出了自己的家，开始独立生活。没有了父母的支持，日常事务变得复杂。',
+    stage: 'youngAdult',
+    minAge: 18,
+    maxAge: 29,
+    category: 'daily',
+    asdContext: '执行功能障碍（计划、组织、启动任务）是ASD的常见特征，独立生活需要额外的策略和工具。',
+    choices: [
+      {
+        id: 'youngAdult_5_a',
+        text: '建立严格的日常routine',
+        description: '你创建了详细的日程表、清单和提醒系统，让生活井井有条。',
+        effects: { happiness: 15, stress: -15, independence: 20, health: 5 },
+        asdConsiderations: '外部结构和视觉支持可以补偿ASD的执行功能困难。',
+      },
+      {
+        id: 'youngAdult_5_b',
+        text: ' struggle but learn',
+        description: '你经历了很多混乱——忘记付账单、错过预约——但逐渐学会了应对。',
+        effects: { happiness: -5, stress: 20, independence: 15, selfAwareness: 15 },
+        asdConsiderations: '通过试错学习是成长的一部分，但早期支持可以减少痛苦。',
+      },
+      {
+        id: 'youngAdult_5_c',
+        text: '使用辅助应用和服务',
+        description: '你利用了各种APP、自动扣款、送餐服务等工具来简化生活。',
+        effects: { happiness: 10, stress: -10, independence: 15, finance: -5 },
+        asdConsiderations: '利用技术工具是智慧的生活策略，不是"懒惰"。',
+      },
+    ],
+  },
+
+  // ========== 成年期 补充事件 ==========
+  {
+    id: 'adult_3',
+    title: '确诊ASD',
+    description: '经过多年的困惑，你终于获得了ASD的诊断。这个标签让你百感交集。',
+    stage: 'adult',
+    minAge: 25,
+    maxAge: 49,
+    category: 'health',
+    asdContext: '越来越多的成年人在经历了一生的困惑后获得ASD诊断。诊断可以带来释然，也可能带来身份危机。',
+    choices: [
+      {
+        id: 'adult_3_a',
+        text: '拥抱诊断，寻找社群',
+        description: '你把诊断视为理解自己的钥匙，积极寻找ASD成人社群。',
+        effects: { happiness: 15, stress: -20, selfAwareness: 25, socialConnection: 15 },
+        asdConsiderations: '诊断后的社群连接对许多ASD成人来说具有变革性意义。',
+      },
+      {
+        id: 'adult_3_b',
+        text: '只告诉最亲近的人',
+        description: '你选择谨慎地分享诊断，担心被歧视或误解。',
+        effects: { happiness: 5, stress: -5, selfAwareness: 10 },
+        asdConsiderations: '出柜（disclosure）是个人的选择，ASD个体有权决定何时、向谁透露。',
+      },
+      {
+        id: 'adult_3_c',
+        text: '拒绝接受标签',
+        description: '你担心被定义，决定不接受诊断。',
+        effects: { happiness: -10, stress: 15, selfAwareness: -10 },
+        asdConsiderations: '拒绝诊断可能意味着错过重要的自我理解和支持资源。',
+      },
+    ],
+  },
+  {
+    id: 'adult_4',
+    title: '感官友好的家居',
+    description: '你决定重新设计自己的生活空间，让它更符合自己的感官需求。',
+    stage: 'adult',
+    minAge: 25,
+    maxAge: 49,
+    category: 'daily',
+    asdContext: 'ASD成人常常投入大量精力创建"感官友好"的生活环境——这是必要的自我照顾，不是"娇气"。',
+    choices: [
+      {
+        id: 'adult_4_a',
+        text: '全面改造，优先考虑感官需求',
+        description: '你安装了调光灯、隔音材料，选择了柔软天然的材质，打造了一个真正的避风港。',
+        effects: { happiness: 25, stress: -25, health: 10, finance: -15 },
+        asdConsiderations: '感官友好的环境是ASD个体的心理健康基础设施。',
+      },
+      {
+        id: 'adult_4_b',
+        text: '小步改造，渐进优化',
+        description: '你每次只改变一个小地方，逐步优化自己的生活空间。',
+        effects: { happiness: 15, stress: -15, finance: -5 },
+        asdConsiderations: '渐进式改变可以减少决策疲劳和财务压力。',
+      },
+      {
+        id: 'adult_4_c',
+        text: '维持现状，忍受不适',
+        description: '你觉得改造太麻烦或太贵，继续生活在不适的环境中。',
+        effects: { happiness: -10, stress: 15, health: -5 },
+        asdConsiderations: '长期的感官不适会消耗能量，影响生活质量和生产力。',
+      },
+    ],
+  },
+
+  // ========== 中年期 补充事件 ==========
+  {
+    id: 'middleAge_3',
+    title: '代际传承',
+    description: '你的ASD孩子面临着和你当年相似的挑战。你有了独特的视角来支持他们。',
+    stage: 'middleAge',
+    minAge: 35,
+    maxAge: 64,
+    category: 'family',
+    asdContext: 'ASD父母（无论是否自己也确诊）往往对孩子的需求有独特的理解，但也可能因相似性而产生冲突。',
+    choices: [
+      {
+        id: 'middleAge_3_a',
+        text: '成为孩子的最佳倡导者',
+        description: '你用自己的经历为孩子争取合适的支持和理解。',
+        effects: { happiness: 20, stress: -10, socialConnection: 15, selfAwareness: 15 },
+        asdConsiderations: '有ASD特质的父母往往是最理解孩子需求的倡导者。',
+      },
+      {
+        id: 'middleAge_3_b',
+        text: '过度投射自己的经历',
+        description: '你假设孩子的体验和你完全一样，忽略了他们的独特性。',
+        effects: { happiness: -10, stress: 15, socialConnection: -5 },
+        asdConsiderations: '每个ASD个体都是独特的，经验可以参考但不能假定相同。',
+      },
+      {
+        id: 'middleAge_3_c',
+        text: '寻求专业家庭支持',
+        description: '你找了了解ASD的家庭治疗师，帮助整个家庭更好地沟通。',
+        effects: { happiness: 15, stress: -15, socialConnection: 10, finance: -10 },
+        asdConsiderations: '专业的ASD友好家庭支持可以显著改善家庭功能。',
+      },
+    ],
+  },
+  {
+    id: 'middleAge_4',
+    title: '友谊的深度',
+    description: '经过多年的社交尝试，你意识到自己对友谊的定义与主流不同。你拥有少数几个极深的关系。',
+    stage: 'middleAge',
+    minAge: 35,
+    maxAge: 64,
+    category: 'social',
+    asdContext: 'ASD个体往往偏好少数深度关系而非大量浅层社交。这不是"社交缺陷"，而是不同的关系风格。',
+    choices: [
+      {
+        id: 'middleAge_4_a',
+        text: '珍惜这些深度连接',
+        description: '你接受了"质量优于数量"的社交哲学，滋养这些珍贵的关系。',
+        effects: { happiness: 20, stress: -15, socialConnection: 20, selfAwareness: 15 },
+        asdConsiderations: '接受自己的社交风格可以带来深层的满足感和自我接纳。',
+      },
+      {
+        id: 'middleAge_4_b',
+        text: '仍然渴望更多社交',
+        description: '尽管困难重重，你仍然希望能够拥有更广泛的社交网络。',
+        effects: { happiness: -5, stress: 10, socialConnection: 5 },
+        asdConsiderations: 'ASD个体也可以渴望广泛社交，关键是找到适合自己的方式。',
+      },
+      {
+        id: 'middleAge_4_c',
+        text: '通过特殊兴趣维系友谊',
+        description: '你的友谊都围绕着共同的兴趣，这种连接方式对你来说自然而持久。',
+        effects: { happiness: 15, stress: -10, socialConnection: 15 },
+        asdConsiderations: '基于共同兴趣的友谊对ASD个体来说往往更加真实和满足。',
+      },
+    ],
+  },
+
+  // ========== 老年期 补充事件 ==========
+  {
+    id: 'elderly_3',
+    title: '医疗系统的挑战',
+    description: '年老的你需要更频繁地看医生。但医疗环境对你来说仍然充满挑战。',
+    stage: 'elderly',
+    minAge: 65,
+    maxAge: 100,
+    category: 'health',
+    asdContext: '老年ASD个体在医疗系统中可能面临双重忽视：年龄相关问题和ASD需求同时被忽略。',
+    sensoryInfo: '声音：嘈杂 | 气味：消毒水 | 触觉：冰凉器械 | 沟通：快速、抽象',
+    choices: [
+      {
+        id: 'elderly_3_a',
+        text: '带一位倡导者陪同',
+        description: '你带上了解你需求的朋友或家人，帮助你沟通和应对环境。',
+        effects: { happiness: 10, stress: -15, health: 15, socialConnection: 5 },
+        asdConsiderations: '医疗倡导者对ASD患者来说是无价的，可以帮助确保需求被满足。',
+      },
+      {
+        id: 'elderly_3_b',
+        text: '提前书面沟通需求',
+        description: '你每次预约前都发送书面说明，解释你的ASD和感官需求。',
+        effects: { happiness: 5, stress: -10, health: 10, selfAwareness: 10 },
+        asdConsiderations: '书面自我倡导是ASD个体确保医疗需求被理解的有效工具。',
+      },
+      {
+        id: 'elderly_3_c',
+        text: '避免就医，忍受不适',
+        description: '医疗环境的压力让你推迟甚至避免必要的就医。',
+        effects: { happiness: -10, stress: 15, health: -20 },
+        asdConsiderations: '医疗回避是ASD群体中的严重问题，需要系统的解决方案。',
+      },
+    ],
+  },
+  {
+    id: 'elderly_4',
+    title: '数字遗产',
+    description: '你开始思考自己的数字遗产——多年来你在网上建立的特殊兴趣资料库、写的文章、参与的社群。',
+    stage: 'elderly',
+    minAge: 65,
+    maxAge: 100,
+    category: 'daily',
+    asdContext: '许多ASD个体在网上留下了丰富的知识和社群贡献，这些都是宝贵的遗产。',
+    choices: [
+      {
+        id: 'elderly_4_a',
+        text: '整理并传承给社群',
+        description: '你把自己的收藏和知识系统化整理，留给后辈ASD个体和兴趣社群。',
+        effects: { happiness: 25, socialConnection: 20, selfAwareness: 15 },
+        asdConsiderations: 'ASD个体的深度知识积累可以成为社群的宝贵财富。',
+      },
+      {
+        id: 'elderly_4_b',
+        text: '写一本回忆录',
+        description: '你记录了自己作为ASD个体的一生，包括挑战和独特的视角。',
+        effects: { happiness: 20, selfAwareness: 25, socialConnection: 10 },
+        asdConsiderations: 'ASD长者的回忆录是珍贵的文化遗产，可以帮助下一代。',
+      },
+      {
+        id: 'elderly_4_c',
+        text: '默默离开，不留痕迹',
+        description: '你觉得自己的经历不重要，没有留下任何记录。',
+        effects: { happiness: -5, selfAwareness: -5 },
+        asdConsiderations: 'ASD个体的经历常常被低估，但每个人的故事都有价值。',
+      },
+    ],
+  },
 ];
 
 // 根据年龄获取可用事件
@@ -613,9 +1053,14 @@ export function getEventsByStage(stage: string): GameEvent[] {
   return gameEvents.filter(event => event.stage === stage);
 }
 
-// 随机获取一个事件
-export function getRandomEvent(age: number): GameEvent | null {
-  const availableEvents = getEventsByAge(age);
-  if (availableEvents.length === 0) return null;
+// 随机获取一个事件，避免重复
+export function getRandomEvent(age: number, triggeredIds: string[] = []): GameEvent | null {
+  const availableEvents = getEventsByAge(age).filter(e => !triggeredIds.includes(e.id));
+  if (availableEvents.length === 0) {
+    // 如果该年龄段所有事件都已触发，允许重复
+    const allEvents = getEventsByAge(age);
+    if (allEvents.length === 0) return null;
+    return allEvents[Math.floor(Math.random() * allEvents.length)];
+  }
   return availableEvents[Math.floor(Math.random() * availableEvents.length)];
 }
